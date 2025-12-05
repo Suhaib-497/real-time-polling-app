@@ -7,9 +7,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Poll extends Model
 {
-    protected $fillable=[
-        'question'
+    protected $guarded =[
+        'id',
+
     ];
+
 
     public function options():HasMany
     {

@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('polls', function (Blueprint $table) {
             $table->id();
-            $table->string('question');
+            $table->foreignId('user_id')->constrained('users');
+            $table->string('question')->nullable();
+            $table->boolean('is_published')->default(false);
+
             $table->timestamps();
         });
     }

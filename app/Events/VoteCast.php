@@ -18,15 +18,21 @@ class VoteCast implements ShouldBroadcast
     /**
      * Create a new event instance.
      */
-
-    public function __construct(public Vote $vote) {}
+    public Vote $vote;
+    public function __construct($vote) {
+        $this->vote = $vote;
+    }
 
     /**
      * Get the channels the event should broadcast on.
      *
      * @return array<int, \Illuminate\Broadcasting\Channel>
      */
-    public function broadcastOn(): array
+
+    public function broadcastAs(){
+        return 'VoteCast';
+    }
+    public function broadcastOn()
     {
         return [
             new Channel('votes'),
